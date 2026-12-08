@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg-color: #0f172a;
-      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-bg: rgba(30, 41, 59, 0.72);
       --border-color: rgba(255, 255, 255, 0.1);
       --primary: #3b82f6;
       --primary-hover: #2563eb;
@@ -31,7 +31,7 @@
 
     .container {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -59,7 +59,7 @@
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 11px; font-weight: 600; color: var(--text-sub); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
-    
+
     .form-control {
       width: 100%;
       padding: 10px 12px;
@@ -70,7 +70,7 @@
       font-size: 13px;
       transition: all 0.2s ease;
     }
-    
+
     .form-control:focus { outline: none; border-color: var(--primary); }
     .form-control[readonly] { background: rgba(255, 255, 255, 0.05); color: #cbd5e1; cursor: not-allowed; }
     .form-control.error { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
@@ -142,7 +142,6 @@
       color: #fff;
     }
 
-    /* Kotak Pembayaran */
     .payment-box {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border-color);
@@ -151,7 +150,7 @@
       margin-bottom: 16px;
     }
     .payment-title { font-size: 11px; font-weight: 600; color: var(--text-sub); margin-bottom: 10px; text-align: center; }
-    
+
     .pay-channels { display: flex; flex-direction: column; gap: 8px; }
 
     .pay-item {
@@ -189,6 +188,37 @@
     }
     .pay-holder { font-size: 10px; color: var(--text-sub); }
 
+    .faq-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .faq-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .faq-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .faq-list strong {
+      color: #f8fafc;
+    }
+
     .btn {
       width: 100%;
       padding: 12px;
@@ -219,7 +249,6 @@
     </div>
 
     <form id="orderForm">
-      <!-- Hardware ID Terisi Otomatis -->
       <div class="form-group">
         <label>HARDWARE ID (TERKUNCI OTOMATIS)</label>
         <input type="text" id="hardwareId" class="form-control" readonly placeholder="Mendeteksi dari aplikasi...">
@@ -227,18 +256,17 @@
 
       <div class="form-group">
         <label>NAMA PEMBELI / PETUGAS</label>
-        <input type="text" id="namaUser" class="form-control" placeholder="Contoh: Abdul Ghofar" required>
+        <input type="text" id="namaUser" class="form-control" placeholder="Contoh: Tanaka" required>
       </div>
 
-      <!-- Input Unit Tagging -->
       <div class="form-group">
         <label>KODE UNIT / ULP (MASUKKAN 5 DIGIT)</label>
         <div class="input-row">
-          <input type="text" id="unitInputBox" class="form-control" placeholder="Contoh: 52451" maxlength="5">
+          <input type="text" id="unitInputBox" class="form-control" placeholder="Contoh: 52450" maxlength="5">
           <button type="button" id="btnAddUnitTag" class="btn-save-unit">➕ Simpan</button>
         </div>
         <div id="unitError" class="error-msg">⚠️ Kode unit/ULP wajib tepat 5 digit!</div>
-        
+
         <div id="unitTagsContainer" class="unit-tags-container"></div>
       </div>
 
@@ -258,7 +286,7 @@
     <div class="summary-card">
       <div class="summary-row">
         <span>Harga Paket (Per Unit / Bln):</span>
-        <span>Rp 200.000</span>
+        <span>Rp 100.000</span>
       </div>
       <div class="summary-row">
         <span>Subtotal:</span>
@@ -270,16 +298,14 @@
       </div>
       <div class="summary-row total">
         <span>TOTAL TRANSFER:</span>
-        <span id="totalTxt" style="color: #22c55e;">Rp 200.000</span>
+        <span id="totalTxt" style="color: #22c55e;">Rp 100.000</span>
       </div>
     </div>
 
-    <!-- Informasi Pembayaran (Siap diisi nama file gambar logo & nomor rekening aman) -->
+    <!-- Informasi Pembayaran -->
     <div class="payment-box">
       <div class="payment-title">SILAKAN TRANSFER SESUAI TOTAL KE SALAH SATU:</div>
       <div class="pay-channels">
-        
-        <!-- DANA -->
         <div class="pay-item">
           <div class="pay-logo-name">
             <img src="dana.png" alt="DANA">
@@ -291,7 +317,6 @@
           </div>
         </div>
 
-        <!-- GoPay -->
         <div class="pay-item">
           <div class="pay-logo-name">
             <img src="gopay.png" alt="GoPay">
@@ -303,7 +328,6 @@
           </div>
         </div>
 
-        <!-- BNI -->
         <div class="pay-item">
           <div class="pay-logo-name">
             <img src="bni.png" alt="BNI">
@@ -314,8 +338,23 @@
             <div class="pay-holder">a.n. Abdul Ghofar</div>
           </div>
         </div>
-
       </div>
+    </div>
+
+    <!-- Catatan & FAQ Transparansi -->
+    <div class="faq-box">
+      <div class="faq-title">Catatan & FAQ</div>
+      <ul class="faq-list">
+        <li>
+          <strong>Apakah 100% tanpa cek manual?</strong> Alat ini bantu beresin 80–90% pekerjaan tarik data, foto, PPTX, dan rekap Excel otomatis—sisanya yang datanya unik/kurang sesuai tetap bisa dicek cepat karena sudah ditandai di rekap.
+        </li>
+        <li>
+          <strong>Bagaimana jika ada IDPEL gagal atau anomali khusus?</strong> IDPEL yang bermasalah otomatis masuk ke file Excel rekap terpisah (<em>Gagal_Cek_Manual</em>) lengkap dengan alasannya agar tidak mengganggu proses batch utama.
+        </li>
+        <li>
+          <strong>Bagaimana lisensi unit bekerja?</strong> Lisensi dikunci ke Hardware ID dan daftar Kode Unit (5 digit) yang diinput saat order, serta berlaku sesuai durasi bulan yang dipilih.
+        </li>
+      </ul>
     </div>
 
     <!-- Tombol Konfirmasi WA -->
@@ -325,8 +364,8 @@
   </div>
 
   <script>
-    const HARGA_PER_UNIT = 200000;
-    const ADMIN_WA = "6285726814654"; // Nomor WA kamu
+    const HARGA_PER_UNIT = 100000;
+    const ADMIN_WA = "6285726814654";
     let savedUnitsList = [];
 
     const cachedUniqueCodes = [];
@@ -345,7 +384,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const hwIdInput = document.getElementById('hardwareId');
       const hwFromUrl = getUrlParameter('hwid');
-      
+
       if (hwFromUrl) {
         hwIdInput.value = hwFromUrl;
       } else {
@@ -380,7 +419,7 @@
 
         inputBox.classList.remove('error');
         errorMsg.style.display = 'none';
-        
+
         savedUnitsList.push(val);
         inputBox.value = '';
         inputBox.focus();
@@ -437,13 +476,13 @@
         stringKodeUnikWa += `+Rp ${uVal} `;
       }
 
-      const total = totalUnits > 0 ? subtotal + totalKodeUnik : 200000;
+      const total = totalUnits > 0 ? subtotal + totalKodeUnik : HARGA_PER_UNIT;
 
       document.getElementById('subtotalTxt').innerText = "Rp " + subtotal.toLocaleString('id-ID');
       document.getElementById('kodeUnikTxt').innerText = totalUnits > 0 ? stringKodeUnikHtml.trim() : "+Rp 0";
       document.getElementById('totalTxt').innerText = "Rp " + total.toLocaleString('id-ID');
 
-      updateWaLink(totalUnits > 0 ? total : 200000, totalUnits, bulan, stringKodeUnikWa.trim(), savedUnitsList);
+      updateWaLink(totalUnits > 0 ? total : HARGA_PER_UNIT, totalUnits, bulan, stringKodeUnikWa.trim(), savedUnitsList);
     }
 
     document.getElementById('durasiBulan').addEventListener('input', calculateTotal);
