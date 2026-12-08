@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — LBKB FastCheck</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 17px;
+      margin: 24px 0 8px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #334155;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Kebijakan Privasi Ekstensi</span>
+    <h1>Privacy Policy — LBKB FastCheck</h1>
+    <div class="meta">Terakhir diperbarui: 8 Desember 2026 · Pengembang: Panksite / Ngandong Nyanyi</div>
+
+    <p>
+      Halaman ini menjelaskan bagaimana ekstensi browser <strong>LBKB FastCheck</strong> menangani data pengguna,
+      penyimpanan lokal, dan proses validasi lisensi saat digunakan di Google Chrome.
+    </p>
+
+    <h2>1. Pemrosesan Data di Browser</h2>
+    <p>
+      Ekstensi <strong>LBKB FastCheck</strong> membantu mempercepat proses pemeriksaan riwayat baca, foto stan,
+      serta penyusunan rekap Excel, arsip ZIP, dan presentasi PPTX berdasarkan daftar ID Pelanggan yang dimasukkan
+      pengguna pada halaman web yang sedang dibuka. Pemrosesan data rekap dan pembuatan berkas keluaran berjalan di
+      lingkungan browser pengguna.
+    </p>
+
+    <h2>2. Validasi Lisensi &amp; Komunikasi Server</h2>
+    <p>
+      Untuk memverifikasi keabsahan lisensi, masa berlaku, dan daftar kode unit yang diizinkan, ekstensi
+      mengirimkan parameter berikut ke layanan validasi lisensi berbasis Google Apps Script:
+    </p>
+    <ul>
+      <li><code>licenseKey</code> (kunci lisensi yang dimasukkan pengguna)</li>
+      <li><code>hardwareId</code> (identifier perangkat/instalasi lokal yang tersimpan di browser)</li>
+    </ul>
+    <p>
+      Layanan validasi memeriksa status lisensi, tanggal kedaluwarsa (<code>expiredDate</code>), dan kesesuaian
+      unit/perangkat sebelum mengizinkan akses fitur penuh.
+    </p>
+
+    <h2>3. Penyimpanan Lokal</h2>
+    <p>
+      Ekstensi menggunakan penyimpanan lokal browser (<code>chrome.storage.local</code>) untuk menyimpan
+      <code>hardwareId</code>, status lisensi, draf input ID Pelanggan, pilihan periode Triwulan, dan mode output
+      agar konfigurasi tetap terjaga antar sesi.
+    </p>
+
+    <h2>4. Pembagian Data &amp; Iklan</h2>
+    <p>
+      Kami tidak menjual, menyewakan, atau memperdagangkan data pengguna maupun data hasil pemrosesan rekap kepada
+      pihak ketiga, dan tidak menggunakan data tersebut untuk pelacakan iklan.
+    </p>
+
+    <h2>5. Kontak &amp; Dukungan</h2>
+    <p>
+      Jika Anda memiliki pertanyaan terkait kebijakan privasi, aktivasi lisensi, atau dukungan teknis, silakan
+      kunjungi halaman resmi di <a href="https://ngandongnyanyi-sys.github.io/lbkb-order/">https://ngandongnyanyi-sys.github.io/lbkb-order/</a>.
+    </p>
+
+    <div class="footer">
+      &copy; 2026 LBKB FastCheck. Seluruh hak cipta dilindungi.
+    </div>
+  </div>
+</body>
+</html>
